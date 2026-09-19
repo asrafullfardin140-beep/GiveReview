@@ -1,0 +1,11 @@
+{
+  "bambu": {
+    "name": "Bambu Restaurant",
+    "google_review_url": "https://g.page/r/CR4nZdxkWzKJEAE/review",
+    "notify_email": "bamburestaurant2012@gmail.com",
+    "hosts": [
+      "give-review.vercel.app",
+      "give-review.bambuvercel.app"
+    ]
+  }
+}
