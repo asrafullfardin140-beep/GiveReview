@@ -20,4 +20,6 @@ Run npm test and npm run build. Tests mock Resend; actual inbox delivery must be
 
 Configure durable rate limiting or Vercel firewall rate limits before activating email publicly. Current defenses include a honeypot, same-origin browser checks, server-side input validation and Resend idempotency keys; these are not a distributed rate limiter. Add retention/delivery monitoring if an inbox alone is insufficient. Use a Vercel plan suitable for commercial use.
 
-Google review and private feedback choices are available at every rating. Ratings are not submitted to Google.
+Ratings 4–5 redirect directly to the configured Google review URL. Ratings 1–3 navigate to /feedback with the selected rating. The API rejects ratings 4–5. This is review gating and should not be described as compliant with Google review policies. Ratings are not submitted to Google automatically.
+
+Brand logo extracted unchanged from page 7 of the supplied Bambu Brand Guideline PDF. Palette: #113725, #8DB23C, #B62025, #EFE1BD, #EFEFEC.
