@@ -10,7 +10,7 @@ export default async function handler(req,res) {
   let body;try{body=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return res.status(400).json({error:'Invalid input'});}
   const {biz_id,rating,name,phone='',complaint,website='',submission_id}=body||{};
   const biz=Object.hasOwn(businesses,biz_id||'')?businesses[biz_id]:null;
-  if(!biz||!Number.isInteger(rating)||rating<1||rating>3||typeof name!=='string'||!name.trim()||name.length>100||typeof phone!=='string'||phone.length>40||typeof complaint!=='string'||complaint.trim().length<5||complaint.length>4000||typeof submission_id!=='string'||!/^[a-f0-9-]{36}$/.test(submission_id))return res.status(400).json({error:'Please check your name, rating and feedback (5–4,000 characters).'});
+  if(!biz||!Number.isInteger(rating)||rating<1||rating>2||typeof name!=='string'||!name.trim()||name.length>100||typeof phone!=='string'||phone.length>40||typeof complaint!=='string'||complaint.trim().length<5||complaint.length>4000||typeof submission_id!=='string'||!/^[a-f0-9-]{36}$/.test(submission_id))return res.status(400).json({error:'Please check your name, rating and feedback (5–4,000 characters).'});
   if(website)return res.status(400).json({error:'Unable to submit this form.'});
   const recipient=biz.notify_email||(biz_id==='bambu'?process.env.BAMBU_NOTIFY_EMAIL:null);
   if(!recipient||!process.env.RESEND_API_KEY||!process.env.FROM_EMAIL)return res.status(503).json({error:'Private feedback is not available yet. Please contact the restaurant directly.'});

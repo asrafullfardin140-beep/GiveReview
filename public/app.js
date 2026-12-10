@@ -19,12 +19,12 @@ async function init(){
   for(let value=1;value<=5;value++){
    const button=document.createElement('button');button.type='button';button.className='star';button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96Z"/></svg>';button.setAttribute('aria-label',`${value} ${value===1?'star':'stars'}`);
    const highlight=()=>{[...$('stars').children].forEach((b,i)=>b.classList.toggle('selected',i<value));};button.onmouseenter=highlight;button.onfocus=highlight;
-   button.onclick=()=>{highlight();$('rating-label').textContent=value>=4?'Opening Google Reviews…':'Opening private feedback…';location.assign(ratingDestination(value,bizId,biz.google_review_url));};$('stars').append(button);
+   button.onclick=()=>{highlight();$('rating-label').textContent=value>=3?'Opening Google Reviews…':'Opening private feedback…';location.assign(ratingDestination(value,bizId,biz.google_review_url));};$('stars').append(button);
   }
   return;
  }
  const rating=Number(params.get('rating'));
- if(!Number.isInteger(rating)||rating<1||rating>3){location.replace(`/r?biz=${encodeURIComponent(bizId)}`);return;}
+ if(!Number.isInteger(rating)||rating<1||rating>2){location.replace(`/r?biz=${encodeURIComponent(bizId)}`);return;}
  document.title=`${biz.name} · Private feedback`;
  $('back').href=`/r?biz=${encodeURIComponent(bizId)}`;$('rating-label').textContent=`Your experience: ${rating} / 5`;
  $('feedback').addEventListener('input',()=>{submissionId=crypto.randomUUID();});
