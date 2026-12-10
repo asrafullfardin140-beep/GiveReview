@@ -4,8 +4,28 @@
     "google_review_url": "https://g.page/r/CR4nZdxkWzKJEAE/review",
     "notify_email": "bamburestaurant2012@gmail.com",
     "hosts": [
-      "give-review.vercel.app",
       "give-review.bambuvercel.app"
-    ]
+    ],
+    "brand": {
+      "logo": "/assets/bambu-logo.png",
+      "logo_size": 1563,
+      "theme_color": "#113725",
+      "footer": "BAMBU INDIAN & THAI RESTAURANT",
+      "signature": "Indian & Thai flavours.",
+      "signature_em": "Made to be remembered."
+    }
+  },
+  "spicevilla": {
+    "name": "Spice Villa Raheen Limerick",
+    "google_review_url": "https://g.page/r/CW3AOfJ8j-XUEAE/review",
+    "hosts": [],
+    "brand": {
+      "logo": "/assets/spicevilla-logo.png",
+      "logo_size": 720,
+      "theme_color": "#141414",
+      "footer": "SPICE VILLA · RAHEEN, LIMERICK",
+      "signature": "Peri peri chicken. Afghani & Indian cuisine.",
+      "signature_em": "Raheen, Limerick"
+    }
   }
 }

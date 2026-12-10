@@ -1,13 +1,19 @@
-import {ratingDestination} from './routing.js';
+import {ratingDestination,resolveBusinessId} from './routing.js';
 const $=id=>document.getElementById(id);
 let submissionId=crypto.randomUUID();
+function applyBrand(bizId,biz){
+ const brand=biz.brand||{};document.documentElement.dataset.theme=bizId;
+ if(brand.theme_color)document.querySelector('meta[name="theme-color"]').content=brand.theme_color;
+ for(const img of document.querySelectorAll('img.logo')){img.alt=biz.name;if(brand.logo_size){img.width=brand.logo_size;img.height=brand.logo_size;}if(brand.logo)img.src=brand.logo;else img.remove();}
+ $('footer-name').textContent=brand.footer||biz.name.toUpperCase();
+ const signature=$('signature');if(signature){signature.replaceChildren(brand.signature||'');if(brand.signature_em){const em=document.createElement('em');em.textContent=brand.signature_em;signature.append(document.createElement('br'),em);}}
+}
 async function init(){
  const response=await fetch('/businesses.json');if(!response.ok)throw new Error('Business configuration unavailable. Please try again shortly.');
  const configs=await response.json(), params=new URLSearchParams(location.search),host=location.hostname;
- const hostId=Object.keys(configs).find(id=>configs[id].hosts.includes(host));
- const bizId=hostId||params.get('biz')||((host==='localhost'||host==='127.0.0.1'||host.endsWith('.vercel.app'))?'bambu':null);
- if(!bizId||!Object.hasOwn(configs,bizId))throw new Error('Business not found. Please check your QR code.');
- const biz=configs[bizId];
+ const bizId=resolveBusinessId(configs,host,params.get('biz'));
+ if(!bizId)throw new Error('Business not found. Please check your QR code.');
+ const biz=configs[bizId];applyBrand(bizId,biz);
  if($('stars')){
   document.title=`${biz.name} · How was your visit?`;
   for(let value=1;value<=5;value++){
@@ -24,4 +30,4 @@ async function init(){
  $('feedback').addEventListener('input',()=>{submissionId=crypto.randomUUID();});
  $('feedback').onsubmit=async event=>{event.preventDefault();$('error').textContent='';const button=$('submit');button.disabled=true;button.textContent='Sending…';try{const response=await fetch('/api/submit-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({biz_id:bizId,rating,submission_id:submissionId,...Object.fromEntries(new FormData(event.target))})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to send. Please try again.');$('experience').hidden=true;$('thanks').hidden=false;$('thanks').setAttribute('tabindex','-1');$('thanks').focus();window.scrollTo({top:0,behavior:'smooth'});}catch(error){$('error').textContent=error.message||'Connection failed. Please try again.';}finally{button.disabled=false;button.textContent='Send private feedback →';}};
 }
-init().catch(error=>{$('experience').textContent=error.message;});
+init().catch(error=>{$('experience').textContent=error.message;}).finally(()=>{document.documentElement.classList.add('ready');});
